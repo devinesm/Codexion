@@ -1,0 +1,106 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   codexion.h                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ipinto-m <ipinto-m@student.42porto.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 14:55:49 by ipinto-m         #+#    #+#             */
+/*   Updated: 2026/12/08 14:55:49 by ipinto-m        ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef CODEXION_H
+# define CODEXION_H
+
+# include <pthread.h>
+# include <stdbool.h>
+
+# include "heap.h"
+
+typedef struct s_sim	t_sim;
+
+typedef struct s_config
+{
+	/* Read-only after initialization. */
+	int			number_of_coders;
+	/* Read-only after initialization. */
+	long		time_to_burnout;
+	/* Read-only after initialization. */
+	long		time_to_compile;
+	/* Read-only after initialization. */
+	long		time_to_debug;
+	/* Read-only after initialization. */
+	long		time_to_refactor;
+	/* Read-only after initialization. */
+	int			number_of_compiles_required;
+	/* Read-only after initialization. */
+	long		dongle_cooldown;
+	/* Read-only after initialization. */
+	t_scheduler	scheduler;
+}	t_config;
+
+typedef struct s_dongle
+{
+	/* Read-only after initialization. */
+	int				id;
+	/* Protected by mutex. */
+	bool			is_taken;
+	/* Protected by mutex. */
+	long			cooldown_util;
+	/* Protected by mutex. */
+	t_heap			wait_queue;
+	/* Lock primitive. */
+	pthread_mutex_t	mutex;
+	/* Condition variable for wait_queue. */
+	pthread_cond_t	cond;
+}	t_dongle;
+
+typedef struct s_coder
+{
+	/* Read-only after initialization. */
+	int				id;
+	/* Read-only after pthread_create. */
+	pthread_t		thread;
+	/* Protected by coder_mutex. */
+	long			last_compile_start;
+	/* Protected by coder_mutex. */
+	int				compile_count;
+	/* Lock primitive. */
+	pthread_mutex_t	coder_mutex;
+	/* Read-only after initialization. */
+	t_dongle		*left_dongle;
+	/* Read-only after initialization. */
+	t_dongle		*right_dongle;
+	/* Read-only after initialization. */
+	t_sim			*sim;
+}	t_coder;
+
+/*
+** Lock ordering rules:
+** 1. Never hold two dongle mutexes simultaneously, or lock the lower dongle
+**    id before the higher one.
+** 2. Never acquire coder_mutex or a dongle mutex while holding state_mutex.
+**    Acquiring state_mutex while holding coder_mutex is allowed.
+*/
+struct s_sim
+{
+	/* Read-only after initialization. */
+	t_config		cfg;
+	/* Read-only after initialization. */
+	long			start_time;
+	/* Protected by state_mutex. */
+	bool			stop_flag;
+	/* Protected by state_mutex. */
+	long			arrival_counter;
+	/* Protects stop_flag, arrival_counter, and stdout. */
+	pthread_mutex_t	state_mutex;
+	/* Read-only after pthread_create. */
+	pthread_t		monitor_thread;
+	/* Read-only after initialization. */
+	t_coder			*coders;
+	/* Read-only after initialization. */
+	t_dongle		*dongles;
+};
+
+#endif
