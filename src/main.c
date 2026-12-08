@@ -12,7 +12,11 @@
 
 #include "codexion.h"
 
-int	main(void)
+int	main(int argc, char **argv)
 {
+	t_sim	sim;
+
+	if (parse_args(argc, argv, &sim.cfg) < 0)
+		return (1);
 	return (0);
 }

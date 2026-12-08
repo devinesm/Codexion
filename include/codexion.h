@@ -15,6 +15,9 @@
 
 # include <pthread.h>
 # include <stdbool.h>
+# include <limits.h>
+# include <stdio.h>
+# include <string.h>
 
 # include "heap.h"
 
@@ -23,7 +26,7 @@ typedef struct s_sim	t_sim;
 typedef struct s_config
 {
 	/* Read-only after initialization. */
-	int			number_of_coders;
+	int			num_coders;
 	/* Read-only after initialization. */
 	long		time_to_burnout;
 	/* Read-only after initialization. */
@@ -33,7 +36,7 @@ typedef struct s_config
 	/* Read-only after initialization. */
 	long		time_to_refactor;
 	/* Read-only after initialization. */
-	int			number_of_compiles_required;
+	int			comp_required;
 	/* Read-only after initialization. */
 	long		dongle_cooldown;
 	/* Read-only after initialization. */
@@ -102,5 +105,7 @@ struct s_sim
 	/* Read-only after initialization. */
 	t_dongle		*dongles;
 };
+
+int	parse_args(int argc, char **argv, t_config *cfg);
 
 #endif
