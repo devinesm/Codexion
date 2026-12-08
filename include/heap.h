@@ -45,4 +45,7 @@ typedef struct s_heap
 	t_scheduler	sched;
 }	t_heap;
 
+/* heap.c */
+void	heap_destroy(t_heap *heap);
+
 #endif

@@ -18,5 +18,8 @@ int	main(int argc, char **argv)
 
 	if (parse_args(argc, argv, &sim.cfg) < 0)
 		return (1);
+	if (sim_init(&sim) < 0)
+		return (1);
+	sim_cleanup(&sim);
 	return (0);
 }

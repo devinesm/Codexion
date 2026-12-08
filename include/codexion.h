@@ -18,6 +18,7 @@
 # include <limits.h>
 # include <stdio.h>
 # include <string.h>
+# include <stdlib.h>
 
 # include "heap.h"
 
@@ -106,6 +107,15 @@ struct s_sim
 	t_dongle		*dongles;
 };
 
-int	parse_args(int argc, char **argv, t_config *cfg);
+/* parsing.c */
+int		parse_args(int argc, char **argv, t_config *cfg);
+
+/* init.c */
+int		sim_init(t_sim *sim);
+
+/* cleanup.c */
+void	destroy_dongles_range(t_dongle *dongles, int count);
+void	destroy_coders_range(t_coder *coders, int count);
+void	sim_cleanup(t_sim *sim);
 
 #endif
