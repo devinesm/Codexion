@@ -14,6 +14,7 @@
 # define HEAP_H
 
 # include <stddef.h>
+# include <stdlib.h>
 
 typedef enum e_scheduler
 {

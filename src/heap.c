@@ -6,11 +6,11 @@
 /*   By: ipinto-m <ipinto-m@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 21:14:30 by ipinto-m          #+#    #+#             */
-/*   Updated: 2026/12/08 21:48:05 by ipinto-m         ###   ########.fr       */
+/*   Updated: 2026/12/08 22:20:46 by ipinto-m         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "codexion.h"
+#include "heap.h"
 
 void	heap_destroy(t_heap *heap)
 {

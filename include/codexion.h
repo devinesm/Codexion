@@ -18,7 +18,6 @@
 # include <limits.h>
 # include <stdio.h>
 # include <string.h>
-# include <stdlib.h>
 
 # include "heap.h"
 
@@ -51,7 +50,7 @@ typedef struct s_dongle
 	/* Protected by mutex. */
 	bool			is_taken;
 	/* Protected by mutex. */
-	long			cooldown_util;
+	long			cooldown_until;
 	/* Protected by mutex. */
 	t_heap			wait_queue;
 	/* Lock primitive. */
@@ -81,11 +80,14 @@ typedef struct s_coder
 }	t_coder;
 
 /*
-** Lock ordering rules:
+** Lock ordering & state-before-log rules:
 ** 1. Never hold two dongle mutexes simultaneously, or lock the lower dongle
-**    id before the higher one.
+**    id before the higher one (TODO: decide strategy in Step 3.1).
 ** 2. Never acquire coder_mutex or a dongle mutex while holding state_mutex.
 **    Acquiring state_mutex while holding coder_mutex is allowed.
+** 3. Always update the relevant state (under coder_mutex for coder fields, or
+**    under state_mutex for stop_flag) before acquiring state_mutex to log to
+**    stdout, so the monitor never reads stale timestamps after a log.
 */
 struct s_sim
 {

@@ -14,3 +14,4 @@ vgcore.*
 *.swp
 *~
 .DS_Store
+*.so
