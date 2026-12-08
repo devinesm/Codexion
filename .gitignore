@@ -1,0 +1,16 @@
+# Compiled binaries and object files
+codexion
+obj/
+*.o
+*.out
+
+# Debug and sanitizer artifacts
+*.dSYM/
+vgcore.*
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

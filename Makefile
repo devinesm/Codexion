@@ -19,9 +19,9 @@ SRCS = main.c \
 	dongle.c \
 	coder.c \
 	monitor.c \
-	state.c \
+	state.c
 
-OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS;.c=.o))
+OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 HEADERS = $(INC_DIR)/codexion.h $(INC_DIR)/heap.h
 
 all: $(NAME)
