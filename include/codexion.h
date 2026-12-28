@@ -18,6 +18,7 @@
 # include <limits.h>
 # include <stdio.h>
 # include <string.h>
+# include <sys/time.h>
 
 # include "heap.h"
 
@@ -119,5 +120,8 @@ int		sim_init(t_sim *sim);
 void	destroy_dongles_range(t_dongle *dongles, int count);
 void	destroy_coders_range(t_coder *coders, int count);
 void	sim_cleanup(t_sim *sim);
+
+/* time.c */
+long	get_time_ms(void);
 
 #endif
