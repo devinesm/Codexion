@@ -131,4 +131,8 @@ void	sleep_ms(t_sim *sim, long duration_ms);
 bool	is_sim_stopped(t_sim *sim);
 void	set_sim_stopped(t_sim *sim);
 
+/* log.c */
+void	log_status(t_sim *sim, int coder_id, const char *msg);
+void	log_burnout(t_sim *sim, int coder_id);
+
 #endif
