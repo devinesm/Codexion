@@ -19,6 +19,7 @@
 # include <stdio.h>
 # include <string.h>
 # include <sys/time.h>
+# include <unistd.h>
 
 # include "heap.h"
 
@@ -124,5 +125,10 @@ void	sim_cleanup(t_sim *sim);
 /* time.c */
 long	get_time_ms(void);
 long	get_elapsed_ms(t_sim *sim);
+void	sleep_ms(t_sim *sim, long duration_ms);
+
+/* state.c */
+bool	is_sim_stopped(t_sim *sim);
+void	set_sim_stopped(t_sim *sim);
 
 #endif

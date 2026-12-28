@@ -10,6 +10,12 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+/*
+** TODO: before creating the first thread, set sim->start_time.
+** TODO: if any pthread_create fails midway, call set_sim_stopped(&sim)
+** before calling pthread_join on the already created threads.
+*/
+
 #include "codexion.h"
 
 int	main(int argc, char **argv)
