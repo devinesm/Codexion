@@ -123,5 +123,6 @@ void	sim_cleanup(t_sim *sim);
 
 /* time.c */
 long	get_time_ms(void);
+long	get_elapsed_ms(t_sim *sim);
 
 #endif
