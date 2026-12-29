@@ -49,6 +49,9 @@ typedef struct s_heap
 
 /* heap.c */
 void	heap_destroy(t_heap *heap);
+bool	heap_init(t_heap *heap, size_t capacity, t_scheduler sched);
+bool	heap_push(t_heap *heap, t_heap_node node);
+bool	heap_pop(t_heap *heap, t_heap_node *out);
 
 /* heap_utils.c */
 bool	heap_node_before(t_heap_node a, t_heap_node b);
