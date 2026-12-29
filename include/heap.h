@@ -15,6 +15,7 @@
 
 # include <stddef.h>
 # include <stdlib.h>
+# include <stdbool.h>
 
 typedef enum e_scheduler
 {
@@ -48,5 +49,11 @@ typedef struct s_heap
 
 /* heap.c */
 void	heap_destroy(t_heap *heap);
+
+/* heap_utils.c */
+bool	heap_node_before(t_heap_node a, t_heap_node b);
+void	heap_swap(t_heap_node *a, t_heap_node *b);
+void	heap_sift_up(t_heap *heap, size_t idx);
+void	heap_sift_down(t_heap *heap, size_t idx);
 
 #endif
